@@ -33,7 +33,7 @@ const nexus = [
 '        Pri. Master Disk : 512MB, ROM<br/>Pri. Slave Disk&nbsp;: None<br/>Sec. Master Disk : 4194304MB<br/><br/>Display Type&nbsp;&nbsp;&nbsp;&nbsp;: WVGA/480x800<br/>Serial Port(s)&nbsp;&nbsp;&nbsp;: A2DP<br/>Parallel Port(s)&nbsp;: 37B<br/>GPS On Module(s) : Yes</div>',
 '        <div className="nexus-pci">PCI device listing...<br/>Bus Device Device ID Device Class<br/>──────────────────────────────<br/>0   37   24C7   IEEE 802.11 Networking Controller<br/>0   23   24C7   IEEE 802.15.1 WPAN Controller<br/>0   22   24C7   Display Controller<br/>0   21   24C8   A-GPS Receiver Device<br/>1    8   4E44   Multi-axis Accelerometer<br/>1    4   5F33   Proximity Sensor<br/>1    3   5F34   Ambient Light Sensor<br/>1    2   5F55   Digital Compass',
 '        {show(29,<div style={{marginTop:14}}>Initialisation finished.......</div>)}{show(36,<div style={{marginTop:8}}>Activating root access <span className="nexus-cursor"/></div>)}{show(48,<div style={{marginTop:8}}>Activating root access&nbsp; SUCCESS!<br/><br/>Beginning Android OS 2.1 boot sequence......</div>)}</div>}',
-'      {frame >= 56 && <div className="nexus-robot">.~~~~~~.<br/>.::::::::::.<br/>::::::::::::::<br/>::: .::::. :::<br/>::: :::::: :::<br/>::: :::::: :::<br/>::: :::::: :::<br/>.:::.      .:::<br/>::::::::::::<br/>::::::::::<br/>::::::::<br/><br/>ANDROID&nbsp;&nbsp; 2.1</div>}
+'      {frame >= 56 && <div className="nexus-robot">.~~~~~~.<br/>.::::::::::.<br/>::::::::::::::<br/>::: .::::. :::<br/>::: :::::: :::<br/>::: :::::: :::<br/>::: :::::: :::<br/>.:::.      .:::<br/>::::::::::::<br/>::::::::::<br/>::::::::<br/><br/>ANDROID&nbsp;&nbsp; 2.1</div>}',
 '    </div></div>;',
 '  );',
 '}'

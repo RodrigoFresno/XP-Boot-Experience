@@ -1,29 +1,21 @@
 # Windows XP Boot Experience
 
-A full-screen, mobile-first **visual simulation** of turning on a Windows XP-era PC, from the BIOS POST to the classic XP desktop. It is intentionally not a virtual machine: no operating-system image, emulator, installer, or external service is required.
+This repository builds a mobile-first launch experience around **webXP**, the full interactive Windows XP browser recreation by Aaron Duncan (based on winXP by Shizuku Yang).
 
-## Experience flow
-1. A black screen with one large power button in the center.
-2. Award BIOS-style POST screen, including the classic Energy Star line and pixel-like monospaced text.
-3. Windows XP startup screen with the Windows XP wordmark and animated loading bar.
-4. Windows XP Welcome screen. Tap the Rodrigo user tile to sign in.
-5. Classic desktop-inspired environment with desktop icons, Start menu, taskbar, and a live clock using the device's local time.
+## Boot flow
+- Full-screen black standby page with one centered power button.
+- Award BIOS-style POST screen, including the Energy Star line.
+- The upstream project's measured Windows XP Professional startup splash and animated loading bar.
+- The upstream Windows XP logon screen, welcome transition, and interactive desktop.
 
-## Interactive desktop
-- **Meu computador** opens a simulated Explorer window with drives and system locations.
-- **Lixeira** opens a simulated empty Recycle Bin.
-- **Paint** opens a small drawing app. Draw with touch or mouse, choose a color, erase, or clear the canvas.
-- **Meus documentos** opens a simulated folder view.
-- **Internet Explorer** opens an offline representation.
-- The Start menu opens the same applications. Shutdown returns to the power screen; logoff returns to Welcome.
+## Desktop
+The desktop, taskbar, Start menu, Explorer, Recycle Bin, Paint, system sounds, and applications come from the upstream webXP project. This repository does not redraw those interfaces as generic approximations.
 
-Everything is an interactive front-end simulation. Files, drives, networking, and Windows programs are not real.
+The build pins upstream webXP to commit `bc9528db08c3714e6dfd52be43e1dcb3fe4a216a` and applies a small patch for the centered mobile power button and BIOS-to-XP startup sequence.
 
-## Mobile
-The experience fills the entire viewport, including modern mobile browser viewport sizing and safe-area handling. Controls are touch-friendly and the desktop, taskbar, and windows adapt to narrow screens.
+## Credits and license
+- webXP: https://github.com/aduncandev/web-xp — MIT; see `LICENSE-webXP` in the published site.
+- Original winXP project: Shizuku Yang.
+- Windows XP artwork, sounds, names, and trademarks belong to Microsoft Corporation.
 
-## Run / publish
-No build tools or dependencies. Open index.html through a static web server or publish the repository with GitHub Pages.
-
-## Credits
-An independent fan-made visual tribute. Windows and Windows XP are trademarks of Microsoft Corporation. This project is not affiliated with or endorsed by Microsoft.
+This is an unofficial fan recreation and is not affiliated with or endorsed by Microsoft.

@@ -14,7 +14,7 @@ replaceOnce(
 );
 replaceOnce(
   '  return <PoweredOffScreen onMouseDown={onPowerOn} />;',
-  '  return (\\n    <PoweredOffScreen>\\n      <PowerButton type="button" onClick={onPowerOn} aria-label="Ligar o Windows XP">\\n        <PowerGlyph>⏻</PowerGlyph>\\n        <span>TOQUE PARA LIGAR</span>\\n      </PowerButton>\\n    </PoweredOffScreen>\\n  );',
+  '  return <PoweredOffScreen><PowerButton type="button" onClick={onPowerOn} aria-label="Ligar o Windows XP"><PowerGlyph>⏻</PowerGlyph><span>TOQUE PARA LIGAR</span></PowerButton></PoweredOffScreen>;',
   'power button markup'
 );
 replaceOnce(
@@ -51,6 +51,6 @@ html = html.replace('width=device-width, initial-scale=1, shrink-to-fit=no', 'wi
 fs.writeFileSync(htmlPath, html);
 const vitePath = 'vite.config.js';
 let vite = fs.readFileSync(vitePath, 'utf8');
-vite = vite.replace('export default defineConfig({', "export default defineConfig({\\n  base: '/XP-Boot-Experience/',");
+vite = vite.replace('export default defineConfig({', "export default defineConfig({' + String.fromCharCode(10) + "  base: '/XP-Boot-Experience/',");
 fs.writeFileSync(vitePath, vite);
 console.log('Patched upstream webXP boot flow.');

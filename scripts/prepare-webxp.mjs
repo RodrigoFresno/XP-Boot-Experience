@@ -43,6 +43,12 @@ app = app.replace(bootEffect,
   "  useEffect(() => {\n    if (screen !== SCREEN.BIOS) return undefined;\n    const timer = setTimeout(() => setScreen(SCREEN.BOOT), 2600);\n    return () => clearTimeout(timer);\n  }, [screen]);\n\n" + bootEffect
 );
 fs.writeFileSync(appPath, app);
+
+const splashPath = 'src/components/BootScreen/index.jsx';
+let splash = fs.readFileSync(splashPath, 'utf8');
+splash = splash.replace('          <EditionSubLine>Web Edition</EditionSubLine>', '');
+fs.writeFileSync(splashPath, splash);
+
 const htmlPath = 'index.html';
 let html = fs.readFileSync(htmlPath, 'utf8');
 html = html.replace('<html lang="en">', '<html lang="pt-BR">');

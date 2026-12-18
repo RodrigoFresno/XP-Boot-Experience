@@ -51,6 +51,6 @@ html = html.replace('width=device-width, initial-scale=1, shrink-to-fit=no', 'wi
 fs.writeFileSync(htmlPath, html);
 const vitePath = 'vite.config.js';
 let vite = fs.readFileSync(vitePath, 'utf8');
-vite = vite.replace('export default defineConfig({', "export default defineConfig({' + String.fromCharCode(10) + "  base: '/XP-Boot-Experience/',");
+vite = vite.replace('export default defineConfig({', 'export default defineConfig({' + String.fromCharCode(10) + "  base: '/XP-Boot-Experience/',");
 fs.writeFileSync(vitePath, vite);
 console.log('Patched upstream webXP boot flow.');

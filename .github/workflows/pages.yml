@@ -1,30 +1,69 @@
-name: Deploy XP Boot Experience to GitHub Pages
+name: Build and deploy webXP-based Windows XP experience
+
 on:
   push:
     branches: [main]
   workflow_dispatch:
+
 permissions:
   contents: read
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this project
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: webxp/package-lock.json
+      - name: Get the original webXP project
+        run: |
+          git clone https://github.com/aduncandev/web-xp.git webxp
+          cd webxp
+          git checkout bc9528db08c3714e6dfd52be43e1dcb3fe4a216a
+      - name: Apply the mobile power-on experience
+        run: |
+          cp scripts/prepare-webxp.mjs webxp/prepare-webxp.mjs
+          cd webxp
+          node prepare-webxp.mjs
+      - name: Install dependencies and build
+        working-directory: webxp
+        run: |
+          npm ci
+          npm run build
+      - name: Preserve upstream license and credits
+        run: |
+          cp webxp/LICENSE webxp/dist/LICENSE-webXP
+          cat > webxp/dist/PROJECT-CREDITS.txt <<'EOF'
+          This project builds on webXP by Aaron Duncan, based on winXP by Shizuku Yang.
+          Upstream source: https://github.com/aduncandev/web-xp
+          The upstream source is MIT licensed. See LICENSE-webXP.
+          Windows XP names, artwork, sounds, and trademarks belong to Microsoft Corporation.
+          This fan recreation is not affiliated with or endorsed by Microsoft.
+          EOF
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: webxp/dist
   deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    needs: build
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Configure Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: .
-      - name: Deploy
+      - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

@@ -19,3 +19,6 @@ The build pins upstream webXP to commit `bc9528db08c3714e6dfd52be43e1dcb3fe4a216
 - Windows XP artwork, sounds, names, and trademarks belong to Microsoft Corporation.
 
 This is an unofficial fan recreation and is not affiliated with or endorsed by Microsoft.
+
+
+Build validation: the Nexus boot patch script is syntax-checked before deployment.
